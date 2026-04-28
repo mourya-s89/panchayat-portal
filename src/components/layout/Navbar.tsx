@@ -64,9 +64,7 @@ export function Navbar() {
 
           {/* Auth section (desktop only) */}
           <div className="hidden md:block relative">
-            {status === "loading" ? (
-              <div className="w-24 h-8 rounded-md bg-border-light/50 animate-pulse" />
-            ) : session?.user ? (
+            {session?.user ? (
               <div className="relative">
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}

@@ -23,7 +23,7 @@ import { Card, CardContent } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { MOCK_COMPLAINTS } from "@/lib/mock-data";
 import { formatDate } from "@/lib/utils";
-import { ComplaintStatus } from "@/lib/types";
+import { Complaint, ComplaintStatus } from "@/lib/types";
 
 const ANNOUNCEMENT_TYPES = ["General", "Meeting", "Event", "Notice", "Alert"] as const;
 type AnnouncementType = (typeof ANNOUNCEMENT_TYPES)[number];
@@ -37,7 +37,7 @@ const TYPE_STYLES: Record<AnnouncementType, { bg: string; text: string; icon: st
 };
 
 export default function AdminDashboard() {
-  const [complaints, setComplaints] = useState<any[]>([]);
+  const [complaints, setComplaints] = useState<Complaint[]>([]);
   const [filter, setFilter] = useState<ComplaintStatus | "All">("All");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);

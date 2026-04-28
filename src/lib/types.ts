@@ -10,6 +10,7 @@ export interface TimelineEvent {
 }
 
 export interface Complaint {
+  _id?: any;
   id: string;
   userId: string;
   userName: string;

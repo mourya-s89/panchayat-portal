@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { MOCK_COMPLAINTS } from "@/lib/mock-data";
 import { formatDate } from "@/lib/utils";
-import { Complaint } from "@/lib/types";
+import { Complaint, Category } from "@/lib/types";
 import { useSession } from "next-auth/react";
 
 export default function MyComplaintsPage() {
@@ -34,12 +34,16 @@ export default function MyComplaintsPage() {
   }, [session]);
 
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editForm, setEditForm] = useState({ category: "", description: "", location: "" });
+  const [editForm, setEditForm] = useState<{ category: Category; description: string; location: string }>({
+    category: "Other",
+    description: "",
+    location: "",
+  });
 
   const handleEdit = (complaint: any) => {
     setEditingId(complaint._id || complaint.id);
     setEditForm({
-      category: complaint.category,
+      category: complaint.category as Category,
       description: complaint.description,
       location: complaint.location,
     });
@@ -119,7 +123,7 @@ export default function MyComplaintsPage() {
                         <select
                           className="w-full text-sm border border-border-light rounded px-2 py-1 bg-surface"
                           value={editForm.category}
-                          onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
+                          onChange={(e) => setEditForm({ ...editForm, category: e.target.value as Category })}
                         >
                           <option value="Road">Road</option>
                           <option value="Water">Water</option>
