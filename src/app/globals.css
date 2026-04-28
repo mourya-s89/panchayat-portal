@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4A6741; /* Sage Green */
+  --color-primary-dark: #3A5233;
+  --color-secondary: #8D5524; /* Earth Brown */
+  --color-background: #F8F7F4; /* Off-white sand */
+  --color-surface: #FFFFFF;
+  --color-text-main: #1A1A1A;
+  --color-text-muted: #575757;
+  --color-border-light: #E5E1D8;
+  
+  --color-status-pending: #D97706;
+  --color-status-progress: #2563EB;
+  --color-status-completed: #059669;
+  --color-status-forwarded: #7C3AED;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-text-main);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom utility for government-style cards */
+.gov-card {
+  @apply bg-surface border border-border-light rounded-lg shadow-sm;
+}
+
+.gov-input {
+  @apply w-full px-4 py-3 bg-surface border border-border-light rounded-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all;
+}
+
+.gov-button-primary {
+  @apply px-6 py-3 bg-primary text-white font-medium rounded-md hover:bg-primary-dark transition-colors flex items-center justify-center gap-2 active:scale-[0.98];
+}
+
+.gov-button-secondary {
+  @apply px-6 py-3 bg-surface border border-primary text-primary font-medium rounded-md hover:bg-primary/5 transition-colors flex items-center justify-center gap-2;
+}
+
